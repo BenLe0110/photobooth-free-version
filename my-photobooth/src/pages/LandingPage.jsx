@@ -1,0 +1,27 @@
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
+import AppContainer from '../components/AppContainer';
+import './LandingPage.css';
+
+export default function LandingPage() {
+  const navigate = useNavigate();
+
+  return (
+    <AppContainer>
+      <div className="landing-card">
+        <span className="badge">Web Camera App</span>
+        <div className="icon">📸</div>
+        <h1>React Photobooth</h1>
+        <p>
+          Capture moments, apply real-time filters, and create your own custom 4-photo booth strip right in your browser.
+        </p>
+        <button 
+          className="start-btn" 
+          onClick={() => navigate('/photobooth')}
+        >
+          Start Photobooth 🚀
+        </button>
+      </div>
+    </AppContainer>
+  );
+}
