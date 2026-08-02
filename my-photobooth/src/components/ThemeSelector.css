@@ -1,0 +1,35 @@
+.theme-dropdown-container {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 1000; /* Floating above all content */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  padding: 6px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.theme-icon {
+  font-size: 1rem;
+}
+
+.theme-dropdown {
+  background: transparent;
+  border: none;
+  color: var(--text-color, #ffffff);
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  outline: none;
+}
+
+/* Ensure options inside the dropdown menu remain legible */
+.theme-dropdown option {
+  background: #ffffff;
+  color: #1f2937;
+}

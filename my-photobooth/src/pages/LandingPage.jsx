@@ -17,7 +17,7 @@ export default function LandingPage() {
         </p>
         <button 
           className="start-btn" 
-          onClick={() => navigate('/photobooth')}
+          onClick={() => navigate('/select-layout')}
         >
           Start Photobooth 🚀
         </button>

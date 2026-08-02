@@ -5,10 +5,45 @@
   padding: 0;
 }
 
+:root {
+  /* Default fallbacks */
+  --app-bg-gradient: linear-gradient(135deg, #a8c0ff 0%, #3f2b96 100%);
+  --card-bg: rgba(255, 255, 255, 0.92);
+  --text-color: #1f2937;
+  --primary-btn: #ff4757;
+  --primary-btn-hover: #ff6b81;
+}
+
 body {
   margin: 0;
   padding: 0;
-  width: 100vw;
-  height: 100vh;
-  overflow-x: hidden;
+  background: var(--app-bg-gradient);
+  color: var(--text-color);
+  min-height: 100vh;
+  transition: background 0.4s ease;
+}
+
+/* Update all app card elements */
+.landing-card,
+.layout-card,
+.photobooth-card,
+.result-card,
+.settings-card {
+  background: var(--card-bg) !important;
+  color: var(--text-color) !important;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Main theme action buttons */
+.primary-btn,
+.snap-btn,
+.start-btn {
+  background: var(--primary-btn) !important;
+  color: #ffffff !important;
+}
+
+.primary-btn:hover,
+.snap-btn:hover,
+.start-btn:hover {
+  background: var(--primary-btn-hover) !important;
 }
