@@ -1,7 +1,6 @@
-import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import AppContainer from '../components/AppContainer';
-import { useTheme } from '../context/ThemeContext';
+import { useTheme } from '../context/useTheme';
 import './SettingsPage.css';
 
 export default function SettingsPage() {

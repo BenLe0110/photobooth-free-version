@@ -1,4 +1,3 @@
-import React from 'react';
 import './AppContainer.css';
 
 export default function AppContainer({ children }) {
