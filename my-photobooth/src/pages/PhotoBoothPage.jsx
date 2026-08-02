@@ -26,8 +26,14 @@ export default function PhotoBoothPage() {
   const { stream, isSupported: cameraSupported } = useCamera({ autoStart: true });
 
   useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.srcObject = stream;
+    if (videoRef.current && videoRef.current.srcObject !== stream) {
+      try {
+        videoRef.current.srcObject = stream;
+      } catch (e) {
+        // Some browsers may throw when assigning the same stream; ignore.
+        // eslint-disable-next-line no-console
+        console.warn('Failed to set video srcObject', e);
+      }
     }
   }, [stream]);
 
