@@ -23,19 +23,39 @@ export default function PhotoBoothPage() {
 
   const shotsRef = useRef([]);
   const videoRef = useRef(null);
-  const { stream, isSupported: cameraSupported } = useCamera({ autoStart: true });
+  const { stream, error: cameraError, isSupported: cameraSupported } = useCamera({ autoStart: true });
 
   useEffect(() => {
-    if (videoRef.current && videoRef.current.srcObject !== stream) {
+    const v = videoRef.current;
+    if (!v) return;
+
+    if (v.srcObject !== stream) {
       try {
-        videoRef.current.srcObject = stream;
+        v.srcObject = stream;
       } catch (e) {
-        // Some browsers may throw when assigning the same stream; ignore.
-        // eslint-disable-next-line no-console
         console.warn('Failed to set video srcObject', e);
       }
     }
+
+    // Attempt to play (some browsers block autoplay without explicit play call)
+    if (stream) {
+      const p = v.play();
+      if (p && typeof p.then === 'function') {
+        p.catch((err) => {
+          // Autoplay blocked or other play error; show non-fatal warning
+          console.warn('Video play() rejected:', err);
+        });
+      }
+    }
   }, [stream]);
+
+  // Expose camera errors in UI
+  useEffect(() => {
+    if (cameraError) {
+      // eslint-disable-next-line no-console
+      console.warn('Camera error:', cameraError);
+    }
+  }, [cameraError]);
 
   // Helper function to capture a single photo
   const captureSingleShot = () => {
