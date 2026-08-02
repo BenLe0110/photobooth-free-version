@@ -33,10 +33,15 @@ export function useCamera({ constraints = { video: true, audio: false }, autoSta
   }, [stream]);
 
   useEffect(() => {
-    if (autoStart) start();
+    if (autoStart) {
+      const t = setTimeout(() => start(), 0);
+      return () => {
+        clearTimeout(t);
+        stop();
+      };
+    }
     return () => stop();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [autoStart]);
+  }, [autoStart, start, stop]);
 
   return { stream, start, stop, error, isSupported: isSupported() };
 }
