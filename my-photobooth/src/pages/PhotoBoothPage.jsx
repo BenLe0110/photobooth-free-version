@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import { useState, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import AppContainer from '../components/AppContainer';
 import './PhotoBoothPage.css';
@@ -20,8 +20,7 @@ export default function PhotoBoothPage() {
 
   const mockColors = ['#ff7675', '#74b9ff', '#55efc4', '#a29bfe'];
 
-  const shotsRef = useRef(shots);
-  shotsRef.current = shots;
+  const shotsRef = useRef([]);
 
   // Helper function to capture a single photo
   const captureSingleShot = () => {
@@ -43,6 +42,7 @@ export default function PhotoBoothPage() {
 
     const updated = [...shotsRef.current, mockImageSvg];
     setShots(updated);
+    shotsRef.current = updated;
     return updated;
   };
 
