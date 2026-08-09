@@ -7,9 +7,9 @@ export default function LandingPage() {
 
   return (
     <AppContainer>
-      <div className="landing-card">
-        <span className="badge">Web Camera App</span>
-        <div className="icon">📸</div>
+      <div className="landing-card" role="main">
+        <span className="badge" aria-label="Application type">Web Camera App</span>
+        <div className="icon" aria-hidden="true">📸</div>
         <h1>React Photobooth</h1>
         <p>
           Capture moments, apply real-time filters, and create your own custom 4-photo booth strip right in your browser.
@@ -17,6 +17,7 @@ export default function LandingPage() {
         <button 
           className="start-btn" 
           onClick={() => navigate('/select-layout')}
+          aria-label="Start photobooth session"
         >
           Start Photobooth 🚀
         </button>
