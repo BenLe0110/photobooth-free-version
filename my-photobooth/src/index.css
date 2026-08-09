@@ -5,6 +5,22 @@
   padding: 0;
 }
 
+/* Skip to main content link for accessibility */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: #000;
+  color: white;
+  padding: 8px;
+  z-index: 100;
+  transition: top 0.3s;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
 :root {
   /* Default fallbacks */
   --app-bg-gradient: linear-gradient(135deg, #a8c0ff 0%, #3f2b96 100%);
@@ -46,4 +62,44 @@ body {
 .snap-btn:hover,
 .start-btn:hover {
   background: var(--primary-btn-hover) !important;
+}
+
+/* Touch Optimization */
+button {
+  min-height: 44px;
+  min-width: 44px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Mobile-specific improvements */
+@media (max-width: 768px) {
+  button {
+    min-height: 48px;
+  }
+}
+
+/* Focus styles for accessibility */
+*:focus-visible {
+  outline: 3px solid #ff4757;
+  outline-offset: 2px;
+}
+
+button:focus-visible {
+  outline: 3px solid #ff4757;
+  outline-offset: 2px;
+}
+
+a:focus-visible {
+  outline: 3px solid #ff4757;
+  outline-offset: 2px;
+}
+
+/* Remove default focus for mouse users */
+button:focus:not(:focus-visible) {
+  outline: none;
+}
+
+a:focus:not(:focus-visible) {
+  outline: none;
 }

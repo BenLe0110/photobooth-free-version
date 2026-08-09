@@ -40,6 +40,7 @@
   background: var(--app-bg-gradient, linear-gradient(135deg, #a8c0ff 0%, #3f2b96 100%));
   overflow: hidden;
   box-sizing: border-box;
+  touch-action: manipulation;
 }
 
 /* 1. Global Header pinned to the top */
@@ -119,4 +120,49 @@
   height: 4px;
   background: rgba(255, 255, 255, 0.4);
   border-radius: 10px;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .global-app-header {
+    height: 56px;
+    padding: 0 16px;
+  }
+
+  .app-logo {
+    font-size: 1rem;
+  }
+
+  .global-app-body {
+    padding: 12px;
+  }
+
+  .global-app-footer {
+    height: 44px;
+    padding: 4px 12px;
+  }
+
+  .footer-credits {
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .global-app-header {
+    height: 52px;
+    padding: 0 12px;
+  }
+
+  .app-logo {
+    font-size: 0.9rem;
+  }
+
+  .global-app-body {
+    padding: 8px;
+  }
+
+  .global-app-footer {
+    height: 40px;
+    padding: 4px 8px;
+  }
 }
